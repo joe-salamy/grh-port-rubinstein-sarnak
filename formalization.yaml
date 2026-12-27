@@ -1,0 +1,74 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "Chebyshev's bias: Theorem 1.1 (M. Rubinstein and P. Sarnak, Chebyshev's bias, Experiment. Math. 3 (1994), 173-197), unconditional",
+    "description": "For q >= 1 and residues a_1, ..., a_r coprime to q, let E(x) be the vector with entries (log x / sqrt x)(phi(q) pi(x;q,a_i) - pi(x)). The theorem says that E has a limiting logarithmic distribution: there is a Borel probability measure mu on R^r such that (1/log X) times the integral of f(E(x)) dx/x over [2,X] tends to the integral of f against mu, for every bounded continuous real-valued f. Rubinstein and Sarnak proved this assuming the Generalized Riemann Hypothesis for Dirichlet L-functions; the statement here has no such hypothesis. The conditional argument is ported from the Lean project ToukoUrsin/chebyshev-bias, and its GRH axiom is replaced by a theorem from a separate Lean proof of GRH.",
+    "authors": [
+      "Joe Salamy"
+    ],
+    "license": "Apache-2.0",
+    "responsible_maintainers": [
+      "Joe Salamy"
+    ]
+  },
+  "classification": {
+    "arxiv": [
+      "math.NT"
+    ],
+    "msc2020": [
+      "11N13",
+      "11M26",
+      "11N05"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Chebyshev's bias",
+      "type": "paper",
+      "relationship": "adapts",
+      "note": "Theorem 1.1 (M. Rubinstein and P. Sarnak, Chebyshev's bias, Experiment. Math. 3 (1994), 173-197). The source assumes the hypothesis; this statement does not.",
+      "author_endorsement": "not-contacted"
+    }
+  ],
+  "related_formalizations": [
+    {
+      "id": "https://github.com/ToukoUrsin/chebyshev-bias/tree/f3995eb837e1779b263407de8be5465353ffbbce",
+      "relationship": "adapts",
+      "note": "Port of its conditional proof. Took the files needed for the Rubinstein-Sarnak theorem from ChebyshevBias/ and the project's vendored copy of Zeta23 (anthropics/formal-math, directory zeta23, commit db8472ee0fe3ebea21765160a6e3a04f5eaba4c5, itself partly derived from AlexKontorovich/PrimeNumberTheoremAnd and Mathlib), all Apache-2.0. Ignoring module headers, imports and blank lines, 131 of the vendored files are identical to that commit. Changes: imports converted to the Lean module system; small comment or section edits in two Zeta23 tactic files; ChebyshevBias/Upstream.lean rewritten so that its two axioms (RH, and GRH for primitive Dirichlet characters, with statements originally copied from lsernau/grh-lean) are now proved from the OAI.NumberTheory.ExtendedRiemannHypothesis and OAI.NumberTheory.GRH development; the final theorem and its unfolding lemmas moved from ChebyshevBias/Main.lean to RubinsteinSarnak.lean; and a short file AssemblyWintner.lean assembled from the source's assembly results."
+    },
+    {
+      "id": "https://github.com/markprizmic1-source/artin-lean",
+      "relationship": "builds-on",
+      "note": "OpenAI's Lean proof of the extended Riemann hypothesis, ported to Mathlib v4.36.0; it discharges the hypothesis."
+    }
+  ],
+  "status": {
+    "scope": "Theorem 1.1 (M. Rubinstein and P. Sarnak, Chebyshev's bias, Experiment. Math. 3 (1994), 173-197)",
+    "sorry_count": 0,
+    "sorry_in_definitions": 0,
+    "axioms": []
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "autonomous",
+        "models": [
+          "opencode-go/deepseek-v4.1-flash:high"
+        ],
+        "framework": "omp agent swarm",
+        "tool_setup": "AI agents chose the theorem, wrote or ported the Lean code and compared the statement with the paper."
+      }
+    ],
+    "notes": "No human reviewed the Lean code or the statement before submission."
+  },
+  "fidelity": {
+    "divergences": "No clause is weaker than the paper's. (1) The GRH hypothesis is removed. (2) The paper takes a_1, ..., a_r to be distinct reduced residue classes mod q; here they are natural numbers coprime to q and need not be distinct, which is more general. (3) The cases q = 1 and r = 0 are allowed; both are trivial (for q = 1 the vector E is identically zero, and this is not the paper's separate 'q = 1' case comparing pi(x) with Li(x), which is not claimed). (4) The measure is stated explicitly to be a probability measure, which the paper shows in the proof (Section 2.1) rather than in the theorem. (5) Test functions f are real-valued, as in the paper's proof. Only Theorem 1.1 is claimed: the approximating measures and their error bound, the tail bounds of Theorem 1.2, and all results that also assume the Grand Simplicity Hypothesis (Theorems 1.4-1.6, including existence and values of the logarithmic densities) are not."
+  },
+  "review": {
+    "status": "agent-reviewed",
+    "reviewers": [
+      "an AI agent"
+    ],
+    "notes": "An AI agent compared Claim.lean with the paper; Lean's comparator accepted the proof."
+  }
+}

@@ -1,0 +1,13 @@
+{
+ "challenge_module": "Claim",
+ "solution_module": "ClaimProof",
+ "theorem_names": [
+  "rubinstein_sarnak_explicit"
+ ],
+ "definition_names": [],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ]
+}
